@@ -14,8 +14,8 @@ I’m a mechanical engineering student at Cornell University interested in rocke
 
 ## Education
 - **Cornell University**  
-  *Bachelor of Science in Mechanical and Aerospace Engineering*  
-  Graduation: May, 2029
+  *Bachelor of Science in Mechanical Engineering*  
+  Expected graduation: May, 2029
 
 
 ## Engineering Projects

@@ -6,120 +6,410 @@ technologies:
   - Statics
   - Truss analysis
 featured: true
+image: /assets/images/truss-final.png
+imagealt: Hand-drawn Pratt truss showing bridge dimensions and steel tube sizes.
 ---
 
 ## Executive summary
 
-This ENGRD 2020 project evaluates a lightweight pedestrian bridge spanning 12 m. The proposed design uses two identical, six-panel steel Pratt trusses. The final design has a combined truss-member mass of **377.1 kg**, a minimum calculated factor of safety of **6.26**, and a maximum downward deck-joint deflection of **3.265 mm**. It meets the assignment’s safety and deflection limits in the planar truss model and uses **42.2% less member mass** than the initial uniform-tube design.
+This project evaluates a lightweight pedestrian bridge spanning 12 m. The proposed bridge uses two identical six-panel steel Pratt trusses spaced 2.0 m apart.
+
+The final design has a combined truss-member mass of **377.1 kg**, a minimum calculated factor of safety of **6.26**, and a maximum deck-joint displacement of **3.261 mm downward**. It satisfies the specified safety and deflection limits in the idealized planar model.
+
+Compared with an initial design using the same large tube section throughout, selecting different sections for different member groups reduces truss-member mass by **42.2%**.
 
 ## Design requirements
 
-| Parameter | Requirement | Final design |
-|---|---:|---:|
-| Bridge span | 12.0 m | 12.0 m |
+| Parameter | Requirement | Selected design or result |
+|---|---|---|
+| Span | 12.0 m | 12.0 m |
 | Truss height | 2.0–3.0 m | 2.5 m |
 | Bridge width | 2.0 m | 2.0 m |
-| Total pedestrian load | 30 kN, uniformly distributed | 15.0 kN per side truss |
+| Pedestrian load | 30 kN total, uniformly distributed | 15.0 kN per side truss |
 | Minimum factor of safety | 2.0 | 6.26 |
-| Maximum vertical deflection | 25 mm | 3.265 mm |
-| Supports | Pin and roller | Pin at B0, roller at B6 |
-| Structural configuration | Planar, pin-jointed truss | Two identical longitudinal Pratt trusses |
+| Maximum vertical displacement | 25 mm | 3.265 mm over all joints |
+| Supports | Pin and roller | Pin at B0 and roller at B6 |
+| Structural configuration | Planar, pin-jointed truss | Two matching longitudinal Pratt trusses |
 
 ## Geometry and design concept
 
-Each longitudinal truss has six 2.0 m panels and a height of 2.5 m. The two trusses are spaced 2.0 m apart. For each side, the bottom joints are B0 through B6 and the top joints are T0 through T6, numbered from left to right. The bottom joints are at y = 0 and the top joints are directly above them at y = 2.5 m. The x-coordinates are 0, 2, 4, 6, 8, 10, and 12 m.
+Each side truss has six panels, each 2.0 m long. The selected height is 2.5 m.
 
-Adjacent joints are connected along both chords, and each bottom joint is connected vertically to its corresponding top joint. The diagonals are T0–B1, T1–B2, T2–B3, B3–T4, B4–T5, and B5–T6. Each diagonal is √(2.0² + 2.5²) = 3.2016 m long. This layout puts the longer diagonals in tension under the modeled loading and allows the compression members to be sized separately.
+Bottom joints B0 through B6 have x-coordinates of 0, 2, 4, 6, 8, 10, and 12 m, with y = 0. Top joints T0 through T6 are directly above the corresponding bottom joints at y = 2.5 m.
 
-<!-- dimensioned geometry drawing:
-![Dimensioned side view of the six-panel Pratt truss]({{ '/assets/images/truss-geometry.png' | relative_url }})
--->
+The members consist of six bottom-chord segments, six top-chord segments, seven verticals, and six diagonals. The diagonals are T0–B1, T1–B2, T2–B3, B3–T4, B4–T5, and B5–T6.
 
-## Loading and support reactions
+The length of each diagonal is
 
-The 30 kN pedestrian load is shared equally by the two trusses. For one truss, the equivalent line load is 15.0 kN ÷ 12.0 m = 1.25 kN/m. The deck load is transferred to the bottom joints by tributary length.
+> Ld = √(panel width² + height²)  
+> Ld = √(2.0² + 2.5²) = **3.20156 m**
 
-| Joints | Tributary length per joint | Downward pedestrian load per joint |
+The horizontal and vertical direction factors used to resolve diagonal forces are
+
+> c = 2.0/Ld = **0.624695**  
+> s = 2.5/Ld = **0.780869**
+
+The Pratt arrangement places the longer diagonals in tension under the modeled loading. Compression members can then be sized separately to provide buckling resistance.
+
+![Dimensioned Pratt truss]({{ '/assets/images/truss-geometry.png' | relative_url }})
+
+*Figure 1. Dimensioned side view of one longitudinal truss. The bridge has two matching side trusses spaced 2.0 m apart.*
+
+## Analysis assumptions
+
+The analysis uses straight members connected by ideal pins. Loads act at joints, and members carry axial forces.
+
+The deck transfers the uniformly distributed pedestrian load to the bottom joints. The two side trusses share this load equally. Member self-weight is included by assigning half of each member’s weight to each end joint.
+
+The assumed steel properties are
+
+- Young’s modulus, E = **200 GPa**
+- Yield strength, Fᵧ = **250 MPa**
+- Density, ρ = **7850 kg/m³**
+
+Tube section properties are calculated using ideal square corners. Compression members are treated as pin-ended, with effective lateral restraint assumed at the joints.
+
+The reported mass includes the two longitudinal trusses. Decking, connections, gusset plates, and transverse bracing require additional weight allowances and design checks.
+
+## Section selection and member self-weight
+
+The first design used 60 × 60 × 3 mm square hollow tubes throughout. A second iteration used different sections for the chords, verticals, and diagonals.
+
+The calculations below describe the second iteration. Its self-weight, member forces, safety factors, and deflections were recalculated after changing the tube sizes.
+
+For outside width b and wall thickness t,
+
+> Area: A = b² − (b − 2t)²  
+> Second moment of area: I = [b⁴ − (b − 2t)⁴]/12
+
+For example, the 30 × 30 × 2 mm tube has
+
+> A = 30² − 26² = **224 mm²**  
+> I = (30⁴ − 26⁴)/12 = **29,418.7 mm⁴**
+
+| Member group | Count per side | Length each (m) | Tube size (mm) | A (mm²) | I (mm⁴) |
+|---|---:|---:|---|---:|---:|
+| Bottom chord | 6 | 2.000 | 30 × 30 × 2 | 224 | 29,418.7 |
+| Top chord | 6 | 2.000 | 60 × 60 × 3 | 684 | 371,412 |
+| Verticals | 7 | 2.500 | 45 × 45 × 3 | 504 | 148,932 |
+| Diagonals | 6 | 3.20156 | 30 × 30 × 2 | 224 | 29,418.7 |
+
+For each member,
+
+> mᵢ = ρAᵢLᵢ  
+> Wᵢ = mᵢg
+
+Using areas in m² and g = 9.81 m/s² gives
+
+| Member type | Mass of one member (kg) | Weight of one member (kN) |
 |---|---:|---:|
-| B0 and B6 | 1.0 m | 1.25 kN |
-| B1 through B5 | 2.0 m | 2.50 kN |
+| Bottom-chord segment | 3.5168 | 0.03450 |
+| Top-chord segment | 10.7388 | 0.10535 |
+| Vertical | 9.8910 | 0.09703 |
+| Diagonal | 5.6296 | 0.05523 |
 
-The seven joint loads sum to 2(1.25) + 5(2.50) = 15.00 kN per side. Member self-weight is included by applying half of each member’s weight to each of its two end joints. For the final design, one truss has a member mass of 188.55 kg, giving a self-weight of 188.55(9.81) ÷ 1000 = 1.8497 kN.
+Half of each member’s weight is assigned to each connected joint. For example,
 
-The symmetric loading puts the combined resultant at midspan. Moment and force equilibrium give
+> Self-weight at B0 = ½[W(B0–B1) + W(B0–T0)]  
+> Self-weight at B0 = **0.065765 kN**
 
-> ΣM<sub>B0</sub> = 12R<sub>B6,y</sub> − 6(15.000 + 1.8497) = 0  
-> R<sub>B6,y</sub> = **8.4248 kN upward**  
-> R<sub>B0,y</sub> = 16.8497 − 8.4248 = **8.4248 kN upward**  
-> R<sub>B0,x</sub> = **0**
+At T0, the three connected members contribute
 
-<!-- whole-truss free-body diagram:
-![One side truss with pedestrian loads, member self-weight, and support reactions]({{ '/assets/images/truss-fbd.png' | relative_url }})
--->
+> Self-weight at T0 = ½[W(T0–T1) + W(B0–T0) + W(T0–B1)]  
+> Self-weight at T0 = **0.128802 kN**
+
+## Pedestrian loading and joint loads
+
+Each side truss supports half the total pedestrian load.
+
+> Wped = 30/2 = **15.00 kN per truss**  
+> w = Wped/span = 15.00/12.0 = **1.25 kN/m**
+
+Each interior bottom joint collects load from half a panel on either side. This gives a 2.0 m tributary length. An end joint collects load from half of one panel, giving a 1.0 m tributary length.
+
+> Interior pedestrian load = w(2.0 m) = **2.50 kN**  
+> End pedestrian load = w(1.0 m) = **1.25 kN**
+
+The pedestrian loads sum to
+
+> 5(2.50) + 2(1.25) = **15.00 kN**
+
+The combined pedestrian and member-weight loads for the final design are listed below. All act downward. Mirrored joints have equal loads.
+
+| Joints | Pedestrian load per joint (kN) | Member self-weight per joint (kN) | Combined load per joint (kN) |
+|---|---:|---:|---:|
+| B0, B6 | 1.250000 | 0.065765 | 1.315765 |
+| B1, B5 | 2.500000 | 0.110628 | 2.610628 |
+| B2, B4 | 2.500000 | 0.110628 | 2.610628 |
+| B3 | 2.500000 | 0.138242 | 2.638242 |
+| T0, T6 | 0 | 0.128802 | 0.128802 |
+| T1, T5 | 0 | 0.181476 | 0.181476 |
+| T2, T4 | 0 | 0.181476 | 0.181476 |
+| T3 | 0 | 0.153863 | 0.153863 |
+
+The member self-weight totals **1.84966 kN per side truss**. Therefore,
+
+> Wtotal = Wped + Wself  
+> Wtotal = 15.00 + 1.84966 = **16.84966 kN**
+
+## Support reactions
+
+The geometry and loading are symmetric, placing the resultant downward load at midspan.
+
+Taking moments about B0,
+
+> ΣM(B0) = 0  
+> 12R(B6,y) − 6(16.84966) = 0  
+> R(B6,y) = **8.42483 kN upward**
+
+Vertical equilibrium gives
+
+> ΣFᵧ = 0  
+> R(B0,y) + R(B6,y) − 16.84966 = 0  
+> R(B0,y) = **8.42483 kN upward**
+
+There is no external horizontal load.
+
+> ΣFₓ = 0  
+> R(B0,x) = **0**
+
+![Whole-truss free-body diagram]({{ '/assets/images/truss-fbd.png' | relative_url }})
+
+*Figure 2. Pedestrian loads and reactions for one side truss. Member self-weight is included through the joint loads tabulated above.*
 
 ## Member-force analysis
 
-Each side truss has 14 joints, 25 members, and 3 support reactions. The triangulated geometry satisfies the planar determinacy count, m + r = 25 + 3 = 2(14). I used a planar truss stiffness model with axial member stiffness EA/L, horizontal and vertical restraints at B0, and a vertical restraint at B6. The member force is EA/L times the relative joint displacement projected along the member axis.
+Each side truss has 14 joints, 25 members, and 3 support reactions. The triangulated configuration satisfies the planar determinacy count
 
-The table lists all 25 members by grouping mirrored pairs. A positive sign means tension and a negative sign means compression. The unit-load coefficients are for an upward unit load at B3 and are used in the deflection calculation.
+> m + r = 2j  
+> 25 + 3 = 2(14)
 
-| Members | Final axial force per member (kN) | Unit-load coefficient at B3 |
+The member forces can be found by progressing from the left support toward the center. Symmetry gives the corresponding forces on the right half.
+
+Unknown member forces are assumed to act away from each joint. Positive results indicate tension, and negative results indicate compression. Calculations retain unrounded values internally, with rounded results shown below.
+
+### Joint B0
+
+The bottom chord is horizontal. Its force follows from horizontal equilibrium.
+
+> ΣFₓ = N(B0–B1) = 0  
+> N(B0–B1) = **0**
+
+Vertical equilibrium gives
+
+> ΣFᵧ = R(B0,y) + N(B0–T0) − 1.315765 = 0  
+> N(B0–T0) = 1.315765 − 8.424830  
+> N(B0–T0) = **−7.109064 kN**, compression
+
+This compressed vertical pushes upward on T0.
+
+### Joint T0
+
+The known end-vertical force acts upward. The diagonal T0–B1 acts down and right when assumed in tension.
+
+Using s = 0.780869,
+
+> ΣFᵧ = 7.109064 − 0.128802 − sN(T0–B1) = 0  
+> N(T0–B1) = (7.109064 − 0.128802)/s  
+> N(T0–B1) = **+8.939097 kN**, tension
+
+Using c = 0.624695,
+
+> ΣFₓ = N(T0–T1) + cN(T0–B1) = 0  
+> N(T0–T1) = −c(8.939097)  
+> N(T0–T1) = **−5.584210 kN**, compression
+
+![Joint T0 free-body diagram]({{ '/assets/images/truss-joint-t0.png' | relative_url }})
+
+*Figure 3. Force directions used in the joint T0 calculation.*
+
+### Joint B1
+
+Diagonal T0–B1 pulls up and left on B1. The combined external load is 2.610628 kN downward.
+
+> ΣFᵧ = N(B1–T1) + sN(T0–B1) − 2.610628 = 0  
+> N(B1–T1) = 2.610628 − s(8.939097)  
+> N(B1–T1) = **−4.369633 kN**, compression
+
+Horizontal equilibrium gives
+
+> ΣFₓ = −N(B0–B1) − cN(T0–B1) + N(B1–B2) = 0  
+> N(B1–B2) = 0 + c(8.939097)  
+> N(B1–B2) = **+5.584210 kN**, tension
+
+### Joint T1
+
+The compressed vertical pushes upward on T1. The joint self-weight is 0.181476 kN downward.
+
+> ΣFᵧ = 4.369633 − 0.181476 − sN(T1–B2) = 0  
+> N(T1–B2) = (4.369633 − 0.181476)/s  
+> N(T1–B2) = **+5.363458 kN**, tension
+
+Then
+
+> ΣFₓ = −N(T0–T1) + N(T1–T2) + cN(T1–B2) = 0  
+> N(T1–T2) = −5.584210 − c(5.363458)  
+> N(T1–T2) = **−8.934735 kN**, compression
+
+### Joint B2
+
+The external downward load is 2.610628 kN.
+
+> ΣFᵧ = N(B2–T2) + sN(T1–B2) − 2.610628 = 0  
+> N(B2–T2) = 2.610628 − s(5.363458)  
+> N(B2–T2) = **−1.577529 kN**, compression
+
+Horizontal equilibrium gives
+
+> N(B2–B3) = N(B1–B2) + cN(T1–B2)  
+> N(B2–B3) = 5.584210 + c(5.363458)  
+> N(B2–B3) = **+8.934735 kN**, tension
+
+### Joint T2
+
+The compressed vertical pushes upward with 1.577529 kN. Joint self-weight is 0.181476 kN downward.
+
+> ΣFᵧ = 1.577529 − 0.181476 − sN(T2–B3) = 0  
+> N(T2–B3) = (1.577529 − 0.181476)/s  
+> N(T2–B3) = **+1.787819 kN**, tension
+
+Horizontal equilibrium gives
+
+> N(T2–T3) = N(T1–T2) − cN(T2–B3)  
+> N(T2–T3) = −8.934735 − c(1.787819)  
+> N(T2–T3) = **−10.051577 kN**, compression
+
+### Center joints and symmetry
+
+At B3, both adjacent diagonals pull upward. They have equal forces by symmetry.
+
+> ΣFᵧ = N(B3–T3) + 2s(1.787819) − 2.638242 = 0  
+> N(B3–T3) = **−0.153863 kN**, compression
+
+At T3, this vertical provides 0.153863 kN upward, balancing the joint self-weight. Horizontal equilibrium gives equal forces in T2–T3 and T3–T4.
+
+The remaining right-side forces mirror the left side.
+
+### Complete member-force table
+
+| Members | Force per member (kN) | Behavior |
+|---|---:|---|
+| B0–B1, B5–B6 | 0.000 | Zero axial force |
+| B1–B2, B4–B5 | +5.584 | Tension |
+| B2–B3, B3–B4 | +8.935 | Tension |
+| T0–T1, T5–T6 | −5.584 | Compression |
+| T1–T2, T4–T5 | −8.935 | Compression |
+| T2–T3, T3–T4 | −10.052 | Compression |
+| B0–T0, B6–T6 | −7.109 | Compression |
+| B1–T1, B5–T5 | −4.370 | Compression |
+| B2–T2, B4–T4 | −1.578 | Compression |
+| B3–T3 | −0.154 | Compression |
+| T0–B1, B5–T6 | +8.939 | Tension |
+| T1–B2, B4–T5 | +5.363 | Tension |
+| T2–B3, B3–T4 | +1.788 | Tension |
+
+## Stress and factor-of-safety checks
+
+Tension can cause a member to yield. Compression can cause yielding or buckling, so both capacities are checked.
+
+The axial stress and yield capacity are
+
+> σ = |N|/A  
+> Pᵧ = FᵧA
+
+For the assumed pin-ended compression members,
+
+> Pcr = π²EI/(KL)²  
+> K = 1
+
+The safety factors are
+
+> Tension: FS = Pᵧ/|N|  
+> Compression: FS = min(Pᵧ, Pcr)/|N|
+
+### Governing tension check
+
+The outer diagonals carry the largest tensile stress. For T0–B1,
+
+> σ = 8939.10 N / 224 mm² = **39.91 MPa**  
+> FS = Fᵧ/σ = 250/39.91 = **6.26**
+
+### Governing compression check
+
+For end vertical B0–T0,
+
+> Pᵧ = (250 N/mm²)(504 mm²) = **126.0 kN**  
+> Pcr = π²(200,000 N/mm²)(148,932 mm⁴)/(2500 mm)²  
+> Pcr = **47.04 kN**
+
+Buckling gives the smaller capacity.
+
+> FS = 47.04/7.109 = **6.62**
+
+For the top chord, the yield and buckling capacities are 171.0 kN and approximately 183.3 kN. Using the maximum top-chord compression of 10.052 kN gives FS = 171.0/10.052 = **17.01**.
+
+| Member group | Maximum axial stress magnitude (MPa) | Minimum calculated safety factor |
 |---|---:|---:|
-| B0–B1, B5–B6 | 0.000 | 0.0000 |
-| B1–B2, B4–B5 | +5.584 | −0.4000 |
-| B2–B3, B3–B4 | +8.935 | −0.8000 |
-| T0–T1, T5–T6 | −5.584 | +0.4000 |
-| T1–T2, T4–T5 | −8.935 | +0.8000 |
-| T2–T3, T3–T4 | −10.052 | +1.2000 |
-| B0–T0, B6–T6 | −7.109 | +0.5000 |
-| B1–T1, B5–T5 | −4.370 | +0.5000 |
-| B2–T2, B4–T4 | −1.577 | +0.5000 |
-| B3–T3 | −0.154 | 0.0000 |
-| T0–B1, B5–T6 | +8.939 | −0.6403 |
-| T1–B2, B4–T5 | +5.363 | −0.6403 |
-| T2–B3, B3–T4 | +1.788 | −0.6403 |
+| Bottom chord | 39.89 | 6.27 |
+| Top chord | 14.70 | 17.01 |
+| Verticals | 14.11 | 6.62 |
+| Diagonals | 39.91 | 6.26 |
 
-### Joint equilibrium check
+The minimum calculated factor of safety is **6.26**, exceeding the required **2.0**.
 
-At T0, the compressed end vertical pushes upward with 7.109 kN. Half the weight of each of the three members meeting there gives a combined 0.1288 kN downward. Assume the unknown diagonal and top-chord forces point away from T0.
+## Vertical deflection by the unit-load method
 
-> ΣF<sub>y</sub> = 7.109 − 0.1288 − N<sub>T0–B1</sub>(2.5/3.2016) = 0  
-> N<sub>T0–B1</sub> = **+8.939 kN**  
-> ΣF<sub>x</sub> = N<sub>T0–T1</sub> + 8.939(2.0/3.2016) = 0  
-> N<sub>T0–T1</sub> = **−5.584 kN**
+To calculate displacement at B3, apply an upward unit load there. Solve the truss again with this unit load as the external loading for the virtual system.
 
-These results agree with the stiffness solution.
+Let Nᵢ be the actual member force and nᵢ be the axial force per unit applied load. The displacement is
 
-<!-- joint T0 FBD:
-![Joint T0 equilibrium with three member forces and joint self-weight]({{ '/assets/images/truss-joint-t0.png' | relative_url }})
--->
+> δ(B3) = Σ[NᵢnᵢLᵢ/(EAᵢ)]
 
-## Material selection and safety checks
+The upward unit-load direction defines positive displacement upward.
 
-The members are modeled as square hollow steel tubes with E = 200 GPa, yield strength F<sub>y</sub> = 250 MPa, and density ρ = 7850 kg/m³. These are assumed properties for the course model. The calculations use ideal square corners and pin-ended members.
+![Unit-load diagram]({{ '/assets/images/truss-unit-load.png' | relative_url }})
 
-| Member group | Count per truss | Length each (m) | Tube size (mm) | Area (mm²) | Minimum factor of safety |
-|---|---:|---:|---:|---:|---:|
-| Bottom chord | 6 | 2.000 | 30 × 30 × 2 | 224 | 6.27 |
-| Top chord | 6 | 2.000 | 60 × 60 × 3 | 684 | 17.01 |
-| Verticals | 7 | 2.500 | 45 × 45 × 3 | 504 | 6.62 |
-| Diagonals | 6 | 3.202 | 30 × 30 × 2 | 224 | 6.26 |
+*Figure 4. Upward unit load at the center deck joint B3.*
 
-For an outside width b and wall thickness t, the cross-sectional properties are A = b² − (b − 2t)² and I = [b⁴ − (b − 2t)⁴]/12. Tension members were checked for yielding. Compression members were checked against the smaller of the yield load F<sub>y</sub>A and the Euler buckling load π²EI/L².
+### Virtual member forces
 
-**Governing tension member, T0–B1.** The stress is 8939 N ÷ 224 mm² = 39.91 MPa. The factor of safety against yielding is 250 ÷ 39.91 = **6.26**.
+The upward unit load produces downward reactions of 0.5 unit at each support.
 
-**Governing compression member, B0–T0.** The section has A = 504 mm² and I = 148,932 mm⁴. The yield capacity is 250(504) = 126,000 N = 126.0 kN. The buckling capacity is π²(200,000)(148,932) ÷ 2500² = 47.04 kN. Buckling governs, giving a factor of safety of 47.04 ÷ 7.109 = **6.62**.
+At B0, vertical equilibrium gives a tensile end-vertical force of 0.5 unit. At T0,
 
-The minimum over all members is **6.26**, above the required **2.0**.
+> −0.5 − sn(T0–B1) = 0  
+> n(T0–B1) = −0.5/s = **−0.640312**
 
-## Vertical deflection
+Horizontal equilibrium then gives
 
-I used the unit-load method with an upward unit load at the midspan deck joint B3. For each member, N is the actual axial force, n is the axial force per unit applied load, L is its length, and A is its area. The total displacement is the sum of NnL/(EA) over the 25 members.
+> n(T0–T1) = −c(−0.640312) = **+0.400000**
 
-For example, B2–B3 contributes
+Continuing joint equilibrium toward the center gives the coefficients below. These are member forces per unit upward applied load.
 
-> (8934.7 N)(−0.8000)(2000 mm) ÷ [(200,000 N/mm²)(224 mm²)] = **−0.3191 mm**.
+| Members | Unit-load coefficient |
+|---|---:|
+| B0–B1, B5–B6 | 0.0000 |
+| B1–B2, B4–B5 | −0.4000 |
+| B2–B3, B3–B4 | −0.8000 |
+| T0–T1, T5–T6 | +0.4000 |
+| T1–T2, T4–T5 | +0.8000 |
+| T2–T3, T3–T4 | +1.2000 |
+| B0–T0, B6–T6 | +0.5000 |
+| B1–T1, B5–T5 | +0.5000 |
+| B2–T2, B4–T4 | +0.5000 |
+| B3–T3 | 0.0000 |
+| All six diagonals | −0.640312 |
+
+### Deflection calculation
+
+Use actual member forces in N, lengths in mm, areas in mm², and E = 200,000 N/mm².
+
+For example, member B2–B3 contributes
+
+> NnL/(EA) = (8934.735)(−0.8000)(2000)/[(200,000)(224)]  
+> Contribution = **−0.3191 mm**
+
+Both B2–B3 and B3–B4 have this contribution. Summing the contributions of all 25 members gives
 
 | Member group | Contribution to B3 displacement (mm) |
 |---|---:|
@@ -127,35 +417,74 @@ For example, B2–B3 contributes
 | Top chord | −0.6270 |
 | Verticals | −0.3238 |
 | Diagonals | −1.4726 |
-| **Total** | **−3.2610** |
+| Total | **−3.2610** |
 
-The midspan joint moves **3.261 mm downward**. The stiffness model gives a maximum bottom-joint displacement of **3.265 mm downward** at B2 and B4. This is within the **25 mm** limit.
+The negative sign means that B3 moves downward.
 
-<!-- virtual-load sketch:
-![Truss with an upward unit load at the center bottom joint B3]({{ '/assets/images/truss-unit-load.png' | relative_url }})
--->
+Repeating the unit-load calculation at the other joints gives the following downward displacements.
 
-## Structural mass and design iterations
+| Joints | Downward displacement (mm) |
+|---|---:|
+| B0, B6 | 0.000 |
+| B1, B5 | 1.800 |
+| B2, B4 | 2.941 |
+| B3 | **3.261** |
+| T0, T6 | 0.176 |
+| T1, T5 | 1.909 |
+| T2, T4 | 2.980 |
+| T3 | **3.265** |
 
-The combined mass of both trusses is twice the sum of ρAL over the members of one truss. The final section groups give
+The maximum deck-joint displacement is **3.261 mm at B3**. The maximum over all joints is **3.265 mm at T3**. Both are below the allowable **25 mm**.
 
-> Bottom chords per side = 7850(6)(224 × 10⁻⁶)(2.0) = 21.10 kg  
-> Top chords per side = 7850(6)(684 × 10⁻⁶)(2.0) = 64.43 kg  
-> Verticals per side = 7850(7)(504 × 10⁻⁶)(2.5) = 69.24 kg  
-> Diagonals per side = 7850(6)(224 × 10⁻⁶)(3.2016) = 33.78 kg  
-> Total for both trusses = 2(188.55) = **377.1 kg**
+## Structural mass
 
-| Design | Combined truss-member mass | Minimum factor of safety | Maximum deck-joint deflection |
+For two identical side trusses,
+
+> mtotal = 2ρΣ(AᵢLᵢ)
+
+Areas are converted from mm² to m².
+
+> Bottom chord per side = 7850(6)(224 × 10⁻⁶)(2.0) = **21.10 kg**  
+> Top chord per side = 7850(6)(684 × 10⁻⁶)(2.0) = **64.43 kg**  
+> Verticals per side = 7850(7)(504 × 10⁻⁶)(2.5) = **69.24 kg**  
+> Diagonals per side = 7850(6)(224 × 10⁻⁶)(3.20156) = **33.78 kg**
+
+Using unrounded terms,
+
+> Mass per side = **188.548 kg**  
+> Combined truss-member mass = 2(188.548) = **377.1 kg**
+
+This also confirms the self-weight used in the reaction and member-force calculations.
+
+> Weight per side = 188.548(9.81)/1000 = **1.84966 kN**
+
+## Comparison of design iterations
+
+The initial design used 60 × 60 × 3 mm tubes throughout. The second iteration retained that section for the top chord and reduced the sizes of the bottom chord, diagonals, and verticals.
+
+Self-weight, member forces, safety factors, and displacements were recalculated for both iterations.
+
+| Design | Combined truss-member mass (kg) | Minimum safety factor | Maximum displacement over all joints (mm) |
 |---|---:|---:|---:|
-| Iteration 1 — 60 × 60 × 3 mm tubes throughout | 651.9 kg | 15.17 | 1.756 mm |
-| Iteration 2 — group-specific tube sizes | 377.1 kg | 6.26 | 3.265 mm |
+| Initial, uniform 60 × 60 × 3 mm tubes | 651.9 | 15.17 | 1.756 |
+| Final, group-specific tube sizes | 377.1 | 6.26 | 3.265 |
 
-The initial uniform section met the requirements with a large margin. The second iteration retained the larger top-chord section for compression and reduced the sections of the bottom chord, diagonals, and verticals. Recalculating self-weight and member forces for Iteration 2 gave a mass reduction of (651.9 − 377.1) ÷ 651.9 × 100% = **42.2%**.
+The mass reduction is
+
+> Reduction = [minitial − mfinal]/minitial × 100%  
+> Reduction = (651.946 − 377.097)/651.946 × 100%  
+> Reduction = **42.2%**
+
+The smaller sections increase stress and deflection, but the final design remains within the specified limits. This makes the second iteration more material-efficient than the initial design.
 
 ## Final design and recommendation
 
-I recommend Iteration 2 for the course model. It uses less material than the initial design while meeting the specified factor of safety and deflection limits. The reported mass includes both longitudinal trusses. A complete bridge design would also need to account for the deck, gusset plates, connections, and transverse bracing, and evaluate out-of-plane stability and asymmetric loading.
+![Final truss design]({{ '/assets/images/truss-final.png' | relative_url }})
 
-<!-- annotated final design drawing:
-![Final Pratt truss with tube sizes and bridge dimensions]({{ '/assets/images/truss-final.png' | relative_url }})
--->
+*Figure 5. Final truss geometry and steel tube sizes.*
+
+The second iteration is the preferred option of the two evaluated. It reduces truss-member mass by **42.2%** while maintaining a minimum calculated factor of safety of **6.26** and a maximum joint displacement of **3.265 mm**.
+
+The comparison demonstrates the benefit of selecting member sizes according to their axial forces and buckling requirements. Further geometry and section trials could identify additional mass savings.
+
+These results apply to the stated idealized course model. A complete bridge design would also evaluate deck and connection weight, transverse bracing, out-of-plane stability, local section behavior, connection capacity, and additional loading cases.
