@@ -26,8 +26,8 @@ Compared with an initial design using the same large tube section throughout, se
 | Truss height | 2.0–3.0 m | 2.5 m |
 | Bridge width | 2.0 m | 2.0 m |
 | Pedestrian load | 30 kN total, uniformly distributed | 15.0 kN per side truss |
-| Minimum factor of safety | 2.0 | **6.26** |
-| Maximum vertical displacement | 25 mm | **3.265 mm over all joints** |
+| Minimum factor of safety | 2.0 | 6.26 |
+| Maximum vertical displacement | 25 mm | 3.265 mm over all joints |
 | Supports | Pin and roller | Pin at B0 and roller at B6 |
 | Structural configuration | Planar, pin-jointed truss | Two matching longitudinal Pratt trusses |
 
@@ -357,7 +357,7 @@ For the top chord, the yield and buckling capacities are 171.0 kN and approximat
 | Bottom chord | 39.89 | 6.27 |
 | Top chord | 14.70 | 17.01 |
 | Verticals | 14.11 | 6.62 |
-| Diagonals | 39.91 | **6.26** |
+| Diagonals | 39.91 | 6.26 |
 
 The minimum calculated factor of safety is 6.26, exceeding the required 2.0.
 
@@ -421,7 +421,7 @@ Both B2–B3 and B3–B4 have this contribution. Summing the contributions of al
 | Top chord | −0.6270 |
 | Verticals | −0.3238 |
 | Diagonals | −1.4726 |
-| **Total** | **−3.2610** |
+| **Total** | −3.2610 |
 
 The negative sign means that B3 moves downward.
 
@@ -436,7 +436,7 @@ Repeating the unit-load calculation at the other joints gives the following down
 | T0, T6 | 0.176 |
 | T1, T5 | 1.909 |
 | T2, T4 | 2.980 |
-| T3 | **3.265** |
+| T3 | 3.265 |
 
 The maximum deck-joint displacement is 3.261 mm at B3. The maximum over all joints is 3.265 mm at T3. Both are below the allowable 25 mm.
 
@@ -471,7 +471,7 @@ Self-weight, member forces, safety factors, and displacements were recalculated 
 | Design | Combined truss-member mass (kg) | Minimum safety factor | Maximum displacement over all joints (mm) |
 |---|---:|---:|---:|
 | Initial, uniform 60 × 60 × 3 mm tubes | 651.9 | 15.17 | 1.756 |
-| **Final, group-specific tube sizes** | **377.1** | **6.26** | **3.265** |
+| Final, group-specific tube sizes | 377.1 | 6.26 | 3.265 |
 
 The mass reduction is
 
