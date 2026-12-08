@@ -6,6 +6,8 @@ technologies:
   - Thermodynamics
   - Vapor-compression refrigeration
 featured: true
+image: /assets/images/ac-cycle.png
+imagealt: Hand-drawn refrigeration cycle showing components, states, and energy transfers.
 ---
 
 ## Project overview
@@ -14,7 +16,13 @@ For this MAE 2210 project, I evaluated how switching a car air-conditioning syst
 
 The analysis assumes steady operation, negligible pressure losses, saturated vapor entering the compressor, saturated liquid leaving the condenser, and isenthalpic expansion. I used the R-134a baseline supplied in the handout and the supplied R-1234yf saturation tables.
 
+![Automotive air-conditioning cycle]({{ '/assets/images/ac-cycle.png' | relative_url }})
+
+*Figure 1. Automotive vapor-compression cycle and specified operating conditions.*
+
 ## A. Operating pressures
+
+The compressor pressure ratio is r<sub>p</sub> = P<sub>2</sub>/P<sub>1</sub>, using absolute pressures.
 
 **Property table lookups.** The R-1234yf Temperature Table gives saturation pressures of 3.73075 bar absolute at 5°C and 13.023 bar absolute at 50°C. Both temperatures are tabulated directly.
 
@@ -32,6 +40,16 @@ The analysis assumes steady operation, negligible pressure losses, saturated vap
 | 50°C | 269.85 | 391.98 | 1.2312 | 1.6092 | — |
 
 **States 1 and 3.** At the compressor inlet, the 5°C saturated-vapor row gives h<sub>1</sub> = 366.52 kJ/kg, s<sub>1</sub> = 1.5987 kJ/(kg·K), and v<sub>1</sub> = 0.048235 m³/kg. At the condenser outlet, the 50°C saturated-liquid enthalpy is h<sub>3</sub> = 269.85 kJ/kg.
+
+The saturated-mixture relations used below are
+
+> h = h<sub>f</sub> + x(h<sub>g</sub> − h<sub>f</sub>)  
+> s = s<sub>f</sub> + x(s<sub>g</sub> − s<sub>f</sub>)
+
+Rearranging gives the quality equations
+
+> x<sub>4</sub> = (h<sub>4</sub> − h<sub>f</sub>)/(h<sub>g</sub> − h<sub>f</sub>)  
+> x<sub>2s</sub> = (s<sub>1</sub> − s<sub>f</sub>)/(s<sub>g</sub> − s<sub>f</sub>)
 
 **State 4.** Throttling gives h<sub>4</sub> = h<sub>3</sub> = 269.85 kJ/kg. This lies between the saturated-liquid and saturated-vapor enthalpies at 5°C, so the outlet is a saturated mixture. Interpolation gives
 
@@ -59,18 +77,42 @@ The actual outlet is superheated because its enthalpy exceeds the saturated-vapo
 
 ## C. System performance
 
-| Quantity | Calculation | R-1234yf result |
-|---|---|---:|
-| Refrigeration effect | h<sub>1</sub> − h<sub>4</sub> = 366.52 − 269.85 | 96.67 kJ/kg |
-| Refrigerant mass flow | 6.50 kJ/s ÷ 96.67 kJ/kg | 0.06724 kg/s |
-| Compressor power | 0.0672391 kg/s × (395.9433 − 366.52) kJ/kg | 1.9784 kW |
-| Cooling COP | 6.50 kW ÷ 1.9784 kW | 3.2855 |
-| Condenser heat rejection | 6.50 kW + 1.9784 kW | 8.4784 kW |
-| Compressor inlet volume flow | 0.0672391 kg/s × 0.048235 m³/kg | 0.0032433 m³/s, or 11.676 m³/h |
+The general equations are shown before the numerical substitutions. Enthalpy in kJ/kg multiplied by mass flow in kg/s gives power in kW.
 
-As an energy balance check, the condenser enthalpy drop gives 0.0672391 kg/s × (395.9433 − 269.85) kJ/kg = 8.4784 kW, consistent with the sum of cooling capacity and compressor power.
+| Quantity | Equation | Substitution | Result |
+|---|---|---|---:|
+| Refrigeration effect | q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> | 366.52 − 269.85 kJ/kg | 96.67 kJ/kg |
+| Mass flow | ṁ = Q̇<sub>e</sub>/q<sub>e</sub> | 6.50 kJ/s ÷ 96.67 kJ/kg | 0.06724 kg/s |
+| Compressor power | Ẇ<sub>c</sub> = ṁ(h<sub>2</sub> − h<sub>1</sub>) | 0.0672391(395.9433 − 366.52) | 1.9784 kW |
+| Cooling COP | COP = Q̇<sub>e</sub>/Ẇ<sub>c</sub> | 6.50/1.9784 | 3.2855 |
+| Condenser heat rejection | Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> | 6.50 + 1.9784 kW | 8.4784 kW |
+| Inlet volume flow | V̇<sub>1</sub> = ṁv<sub>1</sub> | 0.0672391 kg/s × 0.048235 m³/kg | 0.0032433 m³/s |
+
+Multiplying the inlet volume flow by 3600 s/h gives **11.676 m³/h**.
+
+As an independent energy check,
+
+> Q̇<sub>c</sub> = ṁ(h<sub>2</sub> − h<sub>3</sub>)  
+> Q̇<sub>c</sub> = 0.0672391(395.9433 − 269.85) = **8.4784 kW**
+
+This agrees with Q̇<sub>e</sub> + Ẇ<sub>c</sub>.
 
 ## D. Comparison and engineering discussion
+
+For any compared quantity Y,
+
+> Percent change = [Y(R-1234yf) − Y(R-134a)]/Y(R-134a) × 100%
+
+The compressor inlet volume flow is
+
+> V̇ = η<sub>v</sub>V<sub>d</sub>N
+
+At fixed speed and volumetric efficiency,
+
+> V<sub>d,yf</sub>/V<sub>d,134a</sub> = V̇<sub>yf</sub>/V̇<sub>134a</sub>  
+> Displacement ratio = 11.6758/10.19 = **1.1458**
+
+The required compressor displacement therefore increases by **14.58%**.
 
 Percent changes use the supplied R-134a baseline and unrounded R-1234yf results. For example, the mass-flow change is (0.0672391 − 0.05031) / 0.05031 × 100% = 33.65%. The inlet volume-flow change is (11.6758 − 10.19) / 10.19 × 100% = 14.58%.
 
